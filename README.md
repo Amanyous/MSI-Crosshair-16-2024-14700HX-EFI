@@ -1,10 +1,10 @@
 # MSI Crosshair 16 HX D14VFKG EFI
 
-微星 Crosshair 16 HX D14VFKG 黑苹果 EFI，功能状态更新于 2026-11-15。
+微星 Crosshair 16 HX D14VFKG 黑苹果 EFI，文件更新于 2026-12-09；功能状态包含此前的本机验证记录。
 本 EFI 驱动基于 NullMoth 的 1401 修改。
-本仓库 EFI 已包含 [MSI Control](https://github.com/Amanyous/MSI-Control/releases/tag/v0.3.23-build139) 所需的 EFI 改动，包括 MSIECBridge 驱动和配套键盘配置，无需重复修改这些条目。MSI Control 应用仍需在系统内另行安装并运行。
+本仓库 EFI 已包含 [MSI Control](https://github.com/Amanyous/MSI-Control/releases/latest) 所需的 MSIECBridge 驱动和配套键盘配置。MSI Control 应用仍需在系统内另行安装并运行。
 本配置在独显模式下可用，混合模式尚未测试。
-当前运行 macOS 26.7.3（25G342），SMBIOS 使用 MacBookPro16,2。
+此前验证系统为 macOS 26.7.3（25G342），SMBIOS 使用 MacBookPro16,2。
 本配置针对本机调试，同为第 14 代 Intel 处理器不代表可以直接通用。
 
 ## 硬件信息
@@ -38,7 +38,7 @@
 | Intel 集成显卡 | x | 不可用。 |
 | 内屏 / HiDPI | ✓ | 默认只支持 1280 × 600 和 2500 × 1600。如需合适的分辨率，安装 NullMoth 驱动后按其说明配置 `nvfbhidpi=1`，修改 EDID 并导入，再在 BetterDisplay 中调整分辨率。上传的 EFI 未预置此参数。 |
 | 屏幕亮度 | ✓ | 在 1401 App 中点击 `Turn brightness on`，或手动在 OpenCore 的 `boot-args` 中添加 `nvrmacpibl=1`，重启后生效；开启后亮度调节正常。上传的 EFI 未预置此参数。 |
-| AX211 Wi-Fi | ✓ | 当前使用 [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm)，本机安装版本为 0.5.4-beta.2，搭配 BTLEAdvFixup 0.9.1；已开启 Wi-Fi 6，不支持 WPA3。 |
+| AX211 Wi-Fi | ✓ | 当前文件包含 [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) 0.7.0、BTLEAdvFixup 0.9.12；配置开启 Wi-Fi 6 和 WPA3 参数。WPA3 握手及各项 AWDL 实验参数尚未重新验证，开启参数不等于功能验证通过。 |
 | 蓝牙 | ✓ | 可用。 |
 | Realtek 有线网卡 | 待验证 | 已配置 RealtekRTL8111，未完成实际联网验证。 |
 | ALC256 扬声器 | ✓ | 可用。 |
@@ -52,7 +52,7 @@
 | 触控板 | ✓ | 可用。 |
 | 内置相机 | ✓ | FaceTime 可用；bug：Photo Booth 黑屏。 |
 | Apple 账户 | ✓ | 本机可用。上传文件已清除三码，使用前须自行生成并填写；不要共用他人的三码，以降低账户异常风险，不保证避免封号。 |
-| 电池电量 | ✓ | 电量不准确，不会及时同步。 |
+| 电池电量 | ✓ | 已包含本机确认有效的 SMCBatteryManager 电量同步修复；其他机型未验证。 |
 | 睡眠 / 唤醒 | x | NullMoth 3.0 下仍复现睡眠后自动重启，报告为 EFI Sleep Wake Failure `0x1f`；原因仍在排查。 |
 | 隔空传送（AirDrop） | ✓ | 本机已确认可用。 |
 | 安卓 / iPhone USB 网络共享 | ✓ | 可用。 |
@@ -121,7 +121,7 @@ Siri 切换步骤为本机用户反馈的临时方法，未修复底层切换问
 
 ## 使用前
 
-仓库的 `EFI/BOOT`、`EFI/OC` 为 2026-11-16 硬盘 EFI 的脱敏副本；旧 Releases 压缩包不代表当前目录版本。
+仓库的 `EFI/BOOT`、`EFI/OC` 为 2026-12-09 硬盘 EFI 的脱敏副本；旧 Releases 压缩包不代表当前目录版本。
 备份配置、隐藏元数据和日志未上传；序列号、MLB、UUID、ROM 及蓝牙控制器身份已清除，
 使用前须自行生成 SMBIOS 身份信息。硬盘和 U 盘原始 EFI 均未因上传而改动，Microsoft 启动目录不包含在仓库中。
 
@@ -167,4 +167,6 @@ Siri 切换步骤为本机用户反馈的临时方法，未修复底层切换问
 
 ### 本次 EFI 更新
 
-包含当前硬盘的 CPUFriend / CPUFriendDataProvider 和 MSIECBridge 0.4.9。EC 驱动的新增频率采集接口需要匹配的 MSI Control 应用；上方旧版下载链接不代表包含全部新功能。全核频率采集受内核版本限制，未验证其他机器的兼容性。
+包含当前硬盘的 CPUFriend / CPUFriendDataProvider、MSIECBridge 0.4.9（API 15）和 IntelHybridCores 0.4.1。MSI Control 0.3.84（200）提供调度设置，以及硬件驱动页中的 ForbiddenItlwm 启动参数设置；挂载 EFI 后自动读取配置，保存网卡配置后需重启。
+
+此前的自制调度探针不再包含在此配置中。调度模式以 IntelHybridCores 实际回读结果为准，不代表已完成各模式的性能测试。全核频率采集受内核版本限制，其他 CPU 和内核的兼容性尚未验证。
