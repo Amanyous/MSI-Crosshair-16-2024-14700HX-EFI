@@ -1,5 +1,7 @@
 # MSI Crosshair 16 HX D14VFKG EFI
 
+**简体中文** | [English](README.en.md)
+
 微星 Crosshair 16 HX D14VFKG 黑苹果 EFI，文件更新于 2026-12-09；功能状态包含此前的本机验证记录。
 本 EFI 驱动基于 NullMoth 的 1401 修改。
 本仓库 EFI 已包含 [MSI Control](https://github.com/Amanyous/MSI-Control/releases/latest) 所需的 MSIECBridge 驱动和配套键盘配置。MSI Control 应用仍需在系统内另行安装并运行。
