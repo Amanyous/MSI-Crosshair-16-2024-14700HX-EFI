@@ -169,4 +169,6 @@ Siri 切换步骤为本机用户反馈的临时方法，未修复底层切换问
 
 主 EFI 使用 HybridPM 替代 CPUFriend / CPUFriendDataProvider，保留 MSIECBridge 0.4.9（API 15）和 IntelHybridCores 0.4.1。默认启用深度空闲 C8/C10（`hpmcst=1`），开机 EPP 为 `192`，HybridPM 的 USB 休眠与 PCI D3 修改保持关闭。修改启动配置后需从对应 EFI 重启。
 
+主 EFI 已清理旧 Intel AWDL 启动参数及未启用的 AirportItlwm、IntelBTPatcher 条目。配套 MSI Control `0.3.131 (247)` 可在「硬件驱动」页读取挂载的 EFI、配置各性能档位的 EPP，并按网卡型号检查和替换兼容的驱动。更换前请保留可启动的备用 EFI。
+
 此前的自制调度探针不再包含在此配置中。调度模式以 IntelHybridCores 实际回读结果为准，不代表已完成各模式的性能测试。全核频率采集受内核版本限制，其他 CPU 和内核的兼容性尚未验证。
