@@ -36,7 +36,7 @@
 | 32 GB 内存 | ✓ | 系统识别 32 GB，两条 16 GB。 |
 | RTX 4060 Laptop | ✓ | 需要进入系统后安装 [nullmoth](https://github.com/nullmoth/nvidia-macos-driver) 驱动。 |
 | Intel 集成显卡 | x | 不可用。 |
-| 内屏 / HiDPI | ✓ | 默认只支持 1280 × 600 和 2500 × 1600。如需合适的分辨率，安装 NullMoth 驱动后按其说明配置 `nvfbhidpi=1`，修改 EDID 并导入，再在 BetterDisplay 中调整分辨率。上传的 EFI 未预置此参数。 |
+| 内屏 / HiDPI | ✓ | 原生面板为 2560 × 1600、240 Hz；1280 × 800 为原生 2 倍 HiDPI。其他缩放档位使用下方显示覆盖配置，并需配置 `nvfbhidpi=1`，无需修改或刷写 EDID。上传的 EFI 未预置此参数；新增档位与 240 Hz 的组合仍需实测。 |
 | 屏幕亮度 | ✓ | 在 1401 App 中点击 `Turn brightness on`，或手动在 OpenCore 的 `boot-args` 中添加 `nvrmacpibl=1`，重启后生效；开启后亮度调节正常。上传的 EFI 未预置此参数。 |
 | AX211 Wi-Fi | ✓ | 当前文件包含 [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) 0.7.0、BTLEAdvFixup 0.9.12；配置开启 Wi-Fi 6 和 WPA3 参数。WPA3 握手及各项 AWDL 实验参数尚未重新验证，开启参数不等于功能验证通过。 |
 | 蓝牙 | ✓ | 可用。 |
@@ -96,9 +96,19 @@ sudo install -o root -g wheel -m 644 "$HOME/Desktop/HiDPI-Minimal/DisplayVendorI
 4. 手动重启，运行 `nvram boot-args` 确认包含 `nvfbhidpi=1`。
 5. 安装 [BetterDisplay（GitHub）](https://github.com/waydabber/BetterDisplay)，在应用中开启 HiDPI，并调整分辨率；240 Hz 是否可选以实际显示为准。
 
-目标 HiDPI 档位包括 1280 × 800、1440 × 900、1600 × 1000 和 1920 × 1200，是否全部可用及能否同时使用 240 Hz 仍需实机确认。
+本次更新（2026-12-10）以最新精简包覆盖原有显示配置和安装教程。目标 HiDPI 档位如下，均为 16:10：
 
-**文件类型说明：** 本包的 `DisplayProductID-7b2` 是 macOS 显示覆盖 plist，不含修改版 EDID。它应安装到上面的 Overrides 路径，不能在 BetterDisplay 的“加载 EDID 数据”中导入。如果另外采用修改 EDID 的方案，需要准备单独的 EDID 文件。本教程不写入屏幕 EEPROM，也不需要修改 `/System`。
+| 界面等效分辨率 | 请求的 2 倍渲染尺寸 |
+| --- | --- |
+| 1280 × 800 | 2560 × 1600 |
+| 1440 × 900 | 2880 × 1800 |
+| 1600 × 1000 | 3200 × 2000 |
+| 1920 × 1200 | 3840 × 2400 |
+| 2048 × 1280 | 4096 × 2560 |
+
+已移除 2560 × 1600 HiDPI（5120 × 3200 渲染）请求，也不包含此前的 16:9 档位 2048 × 1152。原生 2560 × 1600 普通模式不受此移除影响。是否全部可用及能否同时使用 240 Hz 仍需实机确认；本次上传未修改 EFI。
+
+**文件类型说明：** 本包的 `DisplayProductID-7b2` 是 macOS 显示覆盖 plist，不含修改版 EDID。它应安装到上面的 Overrides 路径，不能在 BetterDisplay 的“加载 EDID 数据”中导入。本教程不写入屏幕 EEPROM，也不需要修改 `/System`。
 
 随包教程中“此前已配置”“无需重复安装”等描述指作者本机；首次使用仓库配置时，请按上述步骤满足前置条件。
 
